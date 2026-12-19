@@ -14,9 +14,31 @@ links: {
 
 Isi dengan URL lengkap berawalan `https://`. Tautan yang kosong atau tidak valid tidak ditampilkan. Tombol muncul di bawah judul studi kasus dan membuka tab baru. Ringkasan kartu proyek dapat diedit di `src/data/projects.js`.
 
+## SEO dan preview tautan
+
+Domain utama: `https://ervinkhoirus.vercel.app`.
+
+- Judul, deskripsi, canonical, Open Graph, Twitter Card, dan structured data dikelola di `src/seo/metadata.js`.
+- Setiap build menghasilkan HTML berisi konten untuk beranda, About, dan empat studi kasus. JavaScript melanjutkan interaksi melalui hydration.
+- `dist/sitemap.xml` dan `dist/robots.txt` dibuat otomatis dari daftar halaman yang tersedia. Halaman error tidak masuk sitemap dan menggunakan `noindex`.
+- Preview tautan menggunakan PNG 1200 × 630 di `public/assets/seo/`. Ganti gambar yang sesuai jika identitas atau tampilan proyek berubah.
+- `vercel.json` menggunakan clean URLs untuk melayani halaman HTML masing-masing dan `404.html` untuk alamat yang tidak tersedia. Hindari rewrite semua alamat ke `index.html`, karena metadata tiap halaman sudah dibuat saat build.
+
+Untuk mengganti domain, set `VITE_SITE_URL` di Vercel atau `.env.local` mengikuti `.env.example`, lalu build ulang. Gunakan domain HTTPS tanpa path tambahan.
+
+Setelah deploy:
+
+1. Periksa beranda, `/about`, setiap `/project/...`, `/robots.txt`, dan `/sitemap.xml` melalui URL produksi.
+2. Tambahkan properti URL-prefix `https://ervinkhoirus.vercel.app/` di Google Search Console dan verifikasi kepemilikannya dengan akun kamu.
+3. Kirim `https://ervinkhoirus.vercel.app/sitemap.xml` di menu Sitemaps, lalu periksa halaman utama melalui URL Inspection.
+4. Uji tautan yang dibagikan untuk memastikan judul, deskripsi, dan gambarnya sesuai. Preview yang sudah pernah dibagikan bisa masih menggunakan cache platform.
+
+Search Console dan hasil indexing perlu diperiksa setelah deployment; perubahan file lokal belum mengubah website produksi.
+
 ## Pengembangan
 
 Jalankan `npm run dev` untuk pengembangan dan `npm run build` untuk membuat build produksi.
+Setelah build, jalankan `npm run check:seo` untuk memeriksa metadata unik, HTML prarender, structured data, ukuran gambar preview, sitemap, robots.txt, dan file CV.
 
 ## React + TypeScript + Vite
 

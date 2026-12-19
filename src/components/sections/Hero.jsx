@@ -24,10 +24,14 @@ export default function Hero() {
       id="hero"
       className="relative min-h-[min(44rem,100svh)] md:min-h-176 lg:min-h-svh w-full overflow-hidden z-0 flex flex-col justify-end"
     >
-      <motion.div
-        className="absolute inset-0 w-full h-[120%] bg-center bg-cover bg-no-repeat will-change-transform"
+      <motion.img
+        src="/assets/images/baground.webp"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-[120%] object-center object-cover will-change-transform"
         style={{
-          backgroundImage: "url('assets/images/baground.webp')",
           y: reducedMotion ? 0 : yBg,
         }}
       />

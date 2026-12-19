@@ -13,5 +13,5 @@ function getSnapshot() {
 }
 
 export default function useReducedMotion() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+  return useSyncExternalStore(subscribe, getSnapshot, () => true);
 }

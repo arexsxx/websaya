@@ -80,11 +80,14 @@ export default function ProjectDetail() {
         <FadeIn direction="up" delay={0.3}>
           {/* PERBAIKAN 2: Aspect ratio diubah (aspect-[16/9]) agar gambarnya lebih tinggi, tidak gepeng */}
           <div className="w-full aspect-4/3 md:aspect-16/10 lg:aspect-video overflow-hidden relative rounded-2xl md:rounded-4xl border border-zinc-800/80 bg-zinc-900 shadow-2xl">
-            <motion.div 
+            <motion.img
+              src={project.heroImage}
+              alt={`Tampilan proyek ${project.title}`}
+              fetchPriority="high"
+              decoding="async"
               // PERBAIKAN 3: h-[150%] dan -top-[25%] mencegah garis hitam saat di-scroll
-              className="absolute top-[-25%] left-0 w-full h-[150%] bg-center bg-cover bg-no-repeat"
+              className="absolute top-[-25%] left-0 w-full h-[150%] object-center object-cover"
               style={{ 
-                backgroundImage: `url('${project.heroImage}')`,
                 y: reducedMotion ? 0 : yImage
               }}
             />

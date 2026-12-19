@@ -10,6 +10,7 @@ import AboutPage from "./pages/AboutPage";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
 import { scrollToSection } from "./utils/scroll";
+import PageMetadata from "./seo/PageMetadata";
 
 declare global {
   interface Window {
@@ -43,7 +44,7 @@ function ScrollHandler() {
   return null;
 }
 
-function AppContent() {
+export function AppContent() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -71,6 +72,7 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-zinc-950 text-white selection:bg-zinc-950 selection:text-blue-200 flex flex-col relative">
       <ScrollHandler />
+      <PageMetadata />
       <a href="#main-content" className="skip-link">Lewati navigasi, ke konten utama</a>
       <Navbar />
 
