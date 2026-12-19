@@ -3,6 +3,7 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-
 import Hero from '../components/sections/Hero';
 import Projects from '../components/sections/Projects';
 import Contact from '../components/sections/Contact';
+import { scrollToTop } from '../utils/scroll';
 
 export default function Home() {
   const { scrollY } = useScroll();
@@ -18,16 +19,6 @@ export default function Home() {
     }
   });
 
-  // Fungsi untuk kembali ke atas menggunakan Lenis Smooth Scroll
-  const scrollToTop = () => {
-    // Memanfaatkan instance Lenis yang kita simpan di window (dari App.tsx)
-    if (window.lenis) {
-      window.lenis.scrollTo(0, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="relative">
       
@@ -40,7 +31,7 @@ export default function Home() {
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             onClick={scrollToTop}
             className="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-50 w-12 h-12 md:w-14 md:h-14 bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors shadow-2xl group cursor-pointer"
-            aria-label="Back to top"
+            aria-label="Kembali ke atas"
           >
             {/* SVG Panah ke Atas (dengan efek animasi kecil saat di-hover) */}
             <svg 

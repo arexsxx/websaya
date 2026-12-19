@@ -15,6 +15,69 @@ body {
   body {
     @apply bg-zinc-950 text-zinc-300 font-sans antialiased;
   }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: rgb(96 165 250 / 25%);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+  color: #09090b;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.project-marquee {
+  animation: project-marquee 24s linear infinite;
+}
+
+/* Shared content edges keep phone and tablet layouts aligned. */
+.page-container {
+  width: 100%;
+  max-width: 87.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 375px) { .page-container { padding-inline: 1.5rem; } }
+@media (min-width: 640px) { .page-container { padding-inline: 2rem; } }
+@media (min-width: 768px) { .page-container { padding-inline: 2.5rem; } }
+@media (min-width: 1024px) { .page-container { padding-inline: 4rem; } }
+@media (min-width: 1280px) { .page-container { padding-inline: 8rem; } }
+
+@keyframes project-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer utilities {

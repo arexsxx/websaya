@@ -7,22 +7,29 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      // KELAS border-t dan border-zinc-800/80 SUDAH DIHAPUS DI SINI
-      className="py-32 px-4 md:px-8 relative z-20 bg-zinc-950"
+      tabIndex={-1}
+      className="py-16 sm:py-20 lg:py-32 relative z-20 bg-zinc-950"
     >
-      <div className="max-w-350 mx-auto px-6 md:px-16 lg:px-32">
-        <SectionTitle subtitle="Selected Projects" title="Case studies" />
+      <div className="page-container">
+        <SectionTitle
+          subtitle="Masalah, proses, dan solusi"
+          title="Studi kasus"
+          description="Berikut beberapa proyek pilihan yang menunjukkan cara saya berpikir, merancang, dan berkolaborasi."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mt-16 md:mt-24">
+        <div className="grid grid-cols-1 min-[600px]:grid-cols-2 gap-6 md:gap-8 xl:gap-16 items-stretch">
           {projects.map((project, index) => (
             <div
               key={project.id}
-              className="relative z-10 w-full will-change-transform"
+              className="relative z-10 min-w-0 w-full h-full"
             >
-              <FadeIn delay={0.1 + index * 0.1} direction="up">
+              <FadeIn delay={0.1 + index * 0.1} direction="up" className="h-full">
                 <Card
                   title={project.title}
                   year={project.year}
+                  category={project.category}
+                  projectType={project.projectType}
+                  description={project.description}
                   image={project.image}
                   link={project.link}
                 />

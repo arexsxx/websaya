@@ -1,4 +1,24 @@
-# React + TypeScript + Vite
+# Portofolio Ervin Khoirus
+
+## Mengisi tautan proyek
+
+Edit objek `links` pada proyek yang sesuai di `src/data/detailproject.js`:
+
+```js
+links: {
+  website: "",
+  figma: "",
+  github: "",
+},
+```
+
+Isi dengan URL lengkap berawalan `https://`. Tautan yang kosong atau tidak valid tidak ditampilkan. Tombol muncul di bawah judul studi kasus dan membuka tab baru. Ringkasan kartu proyek dapat diedit di `src/data/projects.js`.
+
+## Pengembangan
+
+Jalankan `npm run dev` untuk pengembangan dan `npm run build` untuk membuat build produksi.
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

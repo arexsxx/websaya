@@ -2,54 +2,35 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-zinc-950 pt-24 md:pt-32 pb-8 overflow-hidden border-t border-zinc-900/50">
-      {/* EFEK CAHAYA (GLOW) DI DASAR FOOTER */}
-      {/* Glow biru raksasa ini akan memberikan kesan megah dari dasar halaman */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-100 bg-blue-600/10 rounded-t-full blur-[120px] pointer-events-none z-0"></div>
-
-      <div className="max-w-350 mx-auto px-6 md:px-16 lg:px-32 relative z-10">
-        {/* BIG TYPOGRAPHY HERO FOOTER */}
-        {/* Teks raksasa yang sangat interaktif saat di-hover */}
-        <div className="flex flex-col mb-16 md:mb-24 group cursor-default w-fit">
-          <h2 className="text-[13vw] lg:text-[11vw] font-black text-white leading-[0.85] tracking-tighter uppercase transition-transform duration-700 ease-out group-hover:translate-x-4">
-            Ervin
-          </h2>
-          <h2 className="text-[13vw] lg:text-[11vw] font-black text-transparent [-webkit-text-stroke:1px_#52525b] md:[-webkit-text-stroke:2px_#52525b] leading-[0.85] tracking-tighter uppercase transition-all duration-700 ease-out group-hover:text-blue-500/10 group-hover:[-webkit-text-stroke:1px_#3b82f6] md:group-hover:[-webkit-text-stroke:2px_#3b82f6] group-hover:translate-x-8 lg:group-hover:translate-x-12 ml-4 md:ml-12">
-            Khoirus
-          </h2>
-        </div>
-
-        {/* GRID INFORMASI & LINKS ALA EDITORIAL */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 border-t border-zinc-800/50 pt-12 mb-20">
-          {/* Kolom 1: Status / Lokasi (Mengambil ruang lebih besar) */}
-          <div className="md:col-span-6 lg:col-span-5 flex flex-col justify-between">
+    <footer className="relative bg-zinc-950 pt-12 sm:pt-16 xl:pt-20 pb-20 sm:pb-8 border-t border-zinc-800/60">
+      <div className="page-container relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-8 mb-8 lg:mb-12">
+          <div className="col-span-2 md:col-span-6 min-w-0">
             <div>
-              <p className="text-zinc-500 uppercase tracking-[0.2em] text-xs font-semibold mb-6">
-                Status
+              <p className="text-zinc-400 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+                Lokasi & Kolaborasi
               </p>
-              <p className="text-zinc-300 text-base md:text-lg leading-relaxed max-w-sm">
-                Saat ini sedang berada di Yogyakarta, Indonesia. Selalu terbuka untuk
-                mendiskusikan peluang proyek, kolaborasi desain, dan
-                pengembangan antarmuka web maupun mobile.
+              <p className="text-white font-semibold text-base sm:text-lg mb-3">
+                Bandung, Indonesia
+              </p>
+              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-sm">
+                Terbuka untuk berdiskusi tentang proyek, kolaborasi desain,
+                serta pengembangan website dan aplikasi mobile.
               </p>
             </div>
           </div>
 
-          {/* Kolom 2: Spacer kosong untuk jarak di layar besar */}
-          <div className="hidden lg:block lg:col-span-3"></div>
-
-          {/* Kolom 3: Navigation */}
-          <div className="md:col-span-3 lg:col-span-2">
-            <p className="text-zinc-500 uppercase tracking-[0.2em] text-xs font-semibold mb-6">
+          <nav className="md:col-span-3 min-w-0" aria-label="Menu footer">
+            <p className="text-zinc-400 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
               Menu
             </p>
-            <ul className="flex flex-col gap-4 text-zinc-300 font-medium">
+            <ul className="flex flex-col gap-1 text-sm text-zinc-300 font-medium [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <li>
                 <Link
                   to="/"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
-                  Home
+                  Beranda
                 </Link>
               </li>
               <li>
@@ -57,7 +38,7 @@ export default function Footer() {
                   to="/about"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
-                  About Me
+                  Tentang saya
                 </Link>
               </li>
               <li>
@@ -65,7 +46,7 @@ export default function Footer() {
                   to="/#projects"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
-                  Projects
+                  Proyek
                 </Link>
               </li>
               <li>
@@ -73,23 +54,26 @@ export default function Footer() {
                   to="/#contact"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
-                  Contact
+                  Kontak
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Kolom 4: Socials */}
-          <div className="md:col-span-3 lg:col-span-2">
-            <p className="text-zinc-500 uppercase tracking-[0.2em] text-xs font-semibold mb-6">
-              Socials
+          <nav
+            className="md:col-span-3 min-w-0"
+            aria-label="Media sosial footer"
+          >
+            <p className="text-zinc-400 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+              Media sosial
             </p>
-            <ul className="flex flex-col gap-4 text-zinc-300 font-medium">
+            <ul className="flex flex-col gap-1 text-sm text-zinc-300 font-medium [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <li>
                 <a
                   href="https://linkedin.com/in/ervin-khoirus"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn (dibuka di tab baru)"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
                   LinkedIn
@@ -99,7 +83,8 @@ export default function Footer() {
                 <a
                   href="https://dribbble.com/ervinkhoirus"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="Dribbble (dibuka di tab baru)"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
                   Dribbble
@@ -109,7 +94,8 @@ export default function Footer() {
                 <a
                   href="https://instagram.com/omcipakproject"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram (dibuka di tab baru)"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
                   Instagram
@@ -119,21 +105,21 @@ export default function Footer() {
                 <a
                   href="https://github.com/arexsxx"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub (dibuka di tab baru)"
                   className="hover:text-blue-500 transition-colors inline-block hover:translate-x-1 transform duration-300"
                 >
                   GitHub
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
-        {/* BOTTOM BAR / COPYRIGHT */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 border-t border-zinc-800/50 pt-8 pb-4 text-zinc-600 text-xs md:text-sm font-medium">
-          <p>
-            © {new Date().getFullYear()} Ervin Khoirus Syifa' Uddin. All rights
-            reserved.
+        <div className="flex flex-col sm:flex-row sm:flex-wrap justify-between items-start sm:items-center gap-x-6 gap-y-3 border-t border-zinc-800/60 pt-6 text-zinc-400 text-xs leading-relaxed">
+          <p className="min-w-0">
+            © {new Date().getFullYear()} Ervin Khoirus Syifa' Uddin. Seluruh hak
+            cipta dilindungi.
           </p>
           <div className="flex items-center gap-2">
             <span>Built with</span>

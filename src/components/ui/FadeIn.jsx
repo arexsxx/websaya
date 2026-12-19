@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import useReducedMotion from '../../hooks/useReducedMotion';
 
 export default function FadeIn({ 
   children, 
@@ -7,6 +8,8 @@ export default function FadeIn({
   className = '', 
   triggerOnLoad = false // Prop baru: jika true, animasi jalan otomatis tanpa scroll
 }) {
+  const reducedMotion = useReducedMotion();
+  if (reducedMotion) return <div className={className}>{children}</div>;
   const directions = {
     up: { y: 40, x: 0 },
     down: { y: -40, x: 0 },

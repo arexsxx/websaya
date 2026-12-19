@@ -1,87 +1,85 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import useReducedMotion from "./hooks/useReducedMotion";
 import Lenis from "lenis";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-// Pastikan path import LoadingScreen ini sesuai dengan folder Anda
-import LoadingScreen from "./components/LoadingScreen"; 
 import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import ProjectDetail from "./pages/ProjectDetail";
+import NotFound from "./pages/NotFound";
+import { scrollToSection } from "./utils/scroll";
+
+declare global {
+  interface Window {
+    portfolioLenis?: Lenis;
+  }
+}
 
 function ScrollHandler() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
-    if (hash) {
-      setTimeout(() => {
-        const element = document.getElementById(hash.replace("#", ""));
+    const routeChanged = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    const frame = requestAnimationFrame(() => {
+      if (hash) {
+        const element = document.getElementById(hash.slice(1));
         if (element) {
-          const lenisInstance = (window as any).lenis;
-          if (lenisInstance) {
-            lenisInstance.scrollTo(element, { immediate: true });
-          } else {
-            element.scrollIntoView({ behavior: "smooth" });
-          }
+          scrollToSection(element, routeChanged);
+          element.focus({ preventScroll: true });
         }
-      }, 100);
-    } else {
-      const lenisInstance = (window as any).lenis;
-      if (lenisInstance) {
-        lenisInstance.scrollTo(0, { immediate: true });
+      } else {
+        window.portfolioLenis?.scrollTo(0, { immediate: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+        if (routeChanged) document.getElementById("main-content")?.focus({ preventScroll: true });
       }
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
-  }, [pathname, hash]);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
   return null;
 }
 
 function AppContent() {
-  const [isLoading, setIsLoading] = useState(true);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // Timeout disesuaikan agar pas dengan animasi garis biru (sekitar 1 detik)
-    const timer = setTimeout(() => setIsLoading(false), 1200);
-
-    // ========================================================
-    // PERBAIKAN LENIS SCROLL: Menggunakan lerp agar super ringan
-    // ========================================================
+    if (reducedMotion) return;
     const lenis = new Lenis({
-      lerp: 0.08, // Mengatur seberapa licin momentumnya (0.05 - 0.1 adalah yang terbaik)
+      lerp: 0.08,
       smoothWheel: true,
-      wheelMultiplier: 1, // Kecepatan scroll standar
+      wheelMultiplier: 1,
     });
-
-    (window as any).lenis = lenis;
-
+    window.portfolioLenis = lenis;
+    let frame: number;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frame = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
 
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       lenis.destroy();
-      delete (window as any).lenis;
+      delete window.portfolioLenis;
     };
-  }, []);
-
-  if (isLoading) return <LoadingScreen />;
+  }, [reducedMotion]);
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white selection:bg-zinc-950 selection:text-blue-200 flex flex-col relative">
       <ScrollHandler />
+      <a href="#main-content" className="skip-link">Lewati navigasi, ke konten utama</a>
       <Navbar />
 
-      <main className="grow">
+      <main id="main-content" tabIndex={-1} className="grow">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
@@ -93,9 +91,12 @@ function AppContent() {
 }
 
 export default function App() {
+  const reducedMotion = useReducedMotion();
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <MotionConfig reducedMotion={reducedMotion ? "always" : "never"}>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

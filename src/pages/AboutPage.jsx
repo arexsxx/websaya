@@ -1,17 +1,12 @@
-import { useEffect } from "react";
 import About from "../components/sections/About";
 
 export default function AboutPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <div className="min-h-screen relative pt-32 pb-32">
+    <div className="min-h-screen relative pt-32 pb-16 md:pt-36 md:pb-20 xl:pb-32">
       {/* FIXED BACKGROUND IMAGE */}
       <div
         className="fixed inset-0 w-full h-full bg-center bg-cover bg-no-repeat z-0"
-        style={{ backgroundImage: "url('/assets/images/bg.webp')" }}
+        style={{ backgroundImage: "url('/assets/images/baground.webp')" }}
       ></div>
 
       {/* DARK OVERLAY (Sangat penting agar teks putih tetap terbaca) */}
