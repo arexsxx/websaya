@@ -1,3 +1,4 @@
+import Button from "../ui/Button";
 import { useState } from "react";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import FadeIn from "../ui/FadeIn";
@@ -94,15 +95,15 @@ export default function About() {
                 UI Designer maupun UI/UX Designer sesuai kebutuhan proyek.
               </p>
 
-              <a
+              <Button
                 href="/assets/doc/cv-ervin-In.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-8 py-3 lg:px-10 lg:py-4 bg-white text-zinc-950 font-bold hover:bg-blue-600 hover:text-white transition-all duration-300 mb-10 lg:mb-16 xl:mb-24"
+                className="w-full sm:w-auto mb-10 lg:mb-16 xl:mb-24"
               >
                 Lihat CV
                 <span className="sr-only"> (preview PDF, terbuka di tab baru)</span>
-              </a>
+              </Button>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.4}>

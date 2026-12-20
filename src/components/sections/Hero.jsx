@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Button from "../ui/Button";
 import FadeIn from "../ui/FadeIn";
 import { contact, getWhatsAppUrl } from "../../data/contact";
 
@@ -7,8 +7,6 @@ export default function Hero() {
     contact.whatsappNumber,
     contact.whatsappMessage,
   );
-  const whatsappClassName =
-    "button-sweep-blue group inline-flex min-h-13 items-center justify-center gap-2 border border-blue-500 bg-blue-600 px-3 py-3 font-semibold text-white sm:min-w-44 sm:gap-3 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400";
 
   return (
     <section id="hero" className="relative w-full bg-zinc-950 z-0">
@@ -18,17 +16,23 @@ export default function Hero() {
             <div className="flex items-center gap-3 mb-7 md:mb-10">
               <span className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border border-zinc-600 bg-zinc-900">
                 <img
-                  src="/assets/images/me.webp"
+                  src="/assets/images/optimized/portrait-144.webp"
+                  srcSet="/assets/images/optimized/portrait-144.webp 144w, /assets/images/optimized/portrait-288.webp 288w"
+                  sizes="96px"
                   alt="Foto Ervin Khoirus"
                   width="48"
                   height="48"
                   decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-[center_18%] scale-[1.8] origin-[50%_25%]"
                 />
               </span>
               <p className="text-zinc-400 text-sm sm:text-base">
-                Hi, saya{" "}
-                <span className="font-medium text-zinc-100">Ervin Khoirus</span>
+                Halo, saya{" "}
+                <span className="font-medium text-zinc-100">
+                  Ervin Khoirus{" "}
+                </span>
+                — UI/UX Designer & Developer
               </p>
             </div>
           </FadeIn>
@@ -55,18 +59,19 @@ export default function Hero() {
 
             <FadeIn delay={0.4} direction="up" triggerOnLoad={true}>
               <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 text-sm md:text-[15px]">
-                <Link
+                <Button
                   to="/about"
-                  className="inline-flex min-h-13 items-center justify-center border border-zinc-600 bg-zinc-950/40 px-3 py-3 font-semibold text-zinc-200 hover:border-zinc-400 hover:bg-zinc-900 hover:text-white active:bg-zinc-800 sm:min-w-44 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:transition-colors motion-safe:duration-200"
+                  variant="outline"
+                  className="sm:min-w-44"
                 >
                   Tentang saya
-                </Link>
+                </Button>
                 {whatsappUrl ? (
-                  <a
+                  <Button
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={whatsappClassName}
+                    className="group sm:min-w-44"
                   >
                     WhatsApp me
                     <svg
@@ -84,18 +89,18 @@ export default function Hero() {
                       <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                     <span className="sr-only"> (dibuka di tab baru)</span>
-                  </a>
+                  </Button>
                 ) : (
-                  <button
+                  <Button
                     type="button"
                     disabled
-                    className="inline-flex min-h-13 flex-col items-center justify-center gap-1 border border-zinc-700 bg-zinc-900 px-3 py-2 font-semibold text-zinc-300 cursor-not-allowed sm:min-w-44 sm:px-7"
+                    className="flex-col sm:min-w-44"
                   >
                     <span>WhatsApp me</span>
                     <span className="text-[10px] font-normal text-zinc-400">
                       Segera tersedia
                     </span>
-                  </button>
+                  </Button>
                 )}
               </div>
             </FadeIn>

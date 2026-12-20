@@ -40,6 +40,12 @@ Search Console dan hasil indexing perlu diperiksa setelah deployment; perubahan 
 ## Pengembangan
 
 Jalankan `npm run dev` untuk pengembangan dan `npm run build` untuk membuat build produksi.
+Build otomatis membuat gambar proyek responsif dan foto hero yang lebih kecil di `public/assets/images/optimized/`. Setelah mengganti gambar sumber di `src/data/projects.js` atau foto `me.webp`, jalankan `npm run optimize:images` untuk memperbarui hasilnya saat pengembangan. Gambar asli tetap digunakan oleh halaman studi kasus dan metadata.
+
+Animasi masuk dikelola di `src/components/ui/FadeIn.jsx`: satu observer bersama memicu animasi native browser sekali per elemen. Animasi dibersihkan setelah selesai, konten tetap terbaca tanpa JavaScript, dan pengaturan reduced motion dihormati. Hover tombol tetap memakai Tailwind di `src/components/ui/Button.jsx`.
+
+Hover kartu memakai `src/hooks/useCardTilt.js` dengan batas kemiringan 4 derajat dan pembaruan maksimal sekali per frame saat kursor bergerak atau halaman di-scroll. Posisi dihitung dari pembungkus kartu agar rotasinya tidak memengaruhi perhitungan. Efek tetap aktif selama kartu berada di bawah kursor dan kembali normal saat kursor keluar. Style kartu tetap memakai Tailwind di `Card.jsx`. Smooth scroll Lenis dikelola di `src/hooks/useSmoothScroll.js` untuk desktop dan smartphone, dengan `syncTouch` untuk gestur serta momentum sentuh. Reduced motion memakai scroll native. Loop bawaan Lenis berhenti setelah scroll selesai; tautan section dan kembali ke atas memakai controller yang sama di `src/utils/scroll.js`.
+
 Setelah build, jalankan `npm run check:seo` untuk memeriksa metadata unik, HTML prarender, structured data, ukuran gambar preview, sitemap, robots.txt, dan file CV.
 
 ## React + TypeScript + Vite

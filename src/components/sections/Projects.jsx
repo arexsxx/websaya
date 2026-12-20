@@ -1,11 +1,9 @@
 import Card from "../ui/Card";
 import FadeIn from "../ui/FadeIn";
+import { projectImageSources } from "../../utils/images";
 import { projects } from "../../data/projects";
-import useProjectPreview from "../../hooks/useProjectPreview";
-import ProjectPreview from "../ui/ProjectPreview";
 
 export default function Projects() {
-  const preview = useProjectPreview();
   return (
     <section
       id="projects"
@@ -21,31 +19,21 @@ export default function Projects() {
 
         <div className="grid grid-cols-1 min-[600px]:grid-cols-2 gap-6 md:gap-8 xl:gap-16 items-stretch">
           {projects.map((project, index) => (
-            <div
-              key={project.id}
-              className="relative z-10 min-w-0 w-full h-full"
-              onPointerEnter={(event) => preview.show(event, project)}
-              onPointerMove={(event) => preview.show(event, project)}
-              onPointerLeave={preview.hide}
-              onPointerDown={preview.hide}
-              onFocusCapture={preview.hide}
-            >
-              <FadeIn delay={0.1 + index * 0.1} direction="up" className="h-full">
-                <Card
-                  title={project.title}
-                  year={project.year}
-                  category={project.category}
-                  projectType={project.projectType}
-                  description={project.description}
-                  image={project.image}
-                  link={project.link}
-                />
-              </FadeIn>
-            </div>
+            <FadeIn key={project.id} delay={(index % 2) * 0.07} className="h-full min-w-0">
+              <Card
+                title={project.title}
+                year={project.year}
+                category={project.category}
+                projectType={project.projectType}
+                description={project.description}
+                image={`/assets/images/optimized/project-${project.id}-768.webp`}
+                imageSrcSet={projectImageSources(project.id)}
+                link={project.link}
+              />
+            </FadeIn>
           ))}
         </div>
       </div>
-      <ProjectPreview project={preview.project} x={preview.x} y={preview.y} />
     </section>
   );
 }

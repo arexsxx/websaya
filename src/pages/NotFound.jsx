@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Button from "../components/ui/Button";
 
 export default function NotFound({ isProject = false }) {
   return (
@@ -13,8 +13,8 @@ export default function NotFound({ isProject = false }) {
           : 'Alamat ini tidak tersedia. Kamu bisa kembali ke beranda atau melihat proyek pilihan saya.'}
       </p>
       <div className="flex flex-wrap items-center gap-4">
-        <Link to="/" className="inline-flex min-h-11 items-center bg-white px-6 py-3 text-zinc-950 font-semibold hover:bg-blue-600 hover:text-white">Kembali ke beranda</Link>
-        <Link to="/#projects" className="inline-flex min-h-11 items-center border border-zinc-600 px-6 py-3 text-white hover:bg-zinc-800">Lihat proyek</Link>
+        <Button to="/" variant="primary">Kembali ke beranda</Button>
+        <Button to="/#projects" variant="outline">Lihat proyek</Button>
       </div>
     </div>
   );

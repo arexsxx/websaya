@@ -2,13 +2,14 @@ import { useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import useReducedMotion from "./hooks/useReducedMotion";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
-import { scrollToSection } from "./utils/scroll";
+import { scrollToSection, scrollToPosition } from "./utils/scroll";
 import PageMetadata from "./seo/PageMetadata";
 
 function ScrollHandler() {
@@ -26,7 +27,7 @@ function ScrollHandler() {
           element.focus({ preventScroll: true });
         }
       } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
+        scrollToPosition(0, true);
         if (routeChanged) document.getElementById("main-content")?.focus({ preventScroll: true });
       }
     });
@@ -37,6 +38,7 @@ function ScrollHandler() {
 }
 
 export function AppContent() {
+  useSmoothScroll();
   return (
     <div className="min-h-screen bg-zinc-950 text-white selection:bg-zinc-950 selection:text-blue-200 flex flex-col relative">
       <ScrollHandler />

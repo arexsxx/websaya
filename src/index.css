@@ -138,9 +138,9 @@ body {
     transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .hero-title-line {
-    animation: hero-title-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-title-enter 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .hero-title-line-delayed { animation-delay: 110ms; }
+  .hero-title-line-delayed { animation-delay: 80ms; }
 }
 @keyframes hero-title-enter {
   from { transform: translateY(105%); opacity: 0; }
