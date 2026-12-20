@@ -22,7 +22,7 @@ export default function Card({ title, year, category, projectType, description, 
           <span>{year}</span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight [overflow-wrap:anywhere]">
+        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white group-hover:text-blue-300 group-focus-visible:text-blue-300 leading-tight tracking-tight [overflow-wrap:anywhere] motion-safe:transition-[color,transform] motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1">
           {title}
         </h3>
 

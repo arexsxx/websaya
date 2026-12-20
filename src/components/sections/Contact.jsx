@@ -1,12 +1,8 @@
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import useReducedMotion from "../../hooks/useReducedMotion";
+import { useState } from "react";
 import SectionTitle from "../ui/SectionTitle";
 import FadeIn from "../ui/FadeIn";
 
 export default function Contact() {
-  const reducedMotion = useReducedMotion();
-  const containerRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState("idle");
   const email = "ervinkhoirus@gmail.com";
 
@@ -20,31 +16,17 @@ export default function Contact() {
     }
   };
 
-  // Memantau pergerakan scroll HANYA saat bagian Contact ini muncul di layar
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Efek parallax halus: Gambar akan bergerak sedikit dari atas ke bawah
-  const yBg = useTransform(scrollYProgress, [0, 1], ["-50px", "50px"]);
-
   return (
     <section
       id="contact"
       tabIndex={-1}
-      ref={containerRef}
       // Mengurangi padding (tinggi) dari py-32 menjadi py-16 md:py-24
       className="py-16 sm:py-20 lg:py-24 relative z-10 border-t border-zinc-800/50 overflow-hidden"
     >
-      {/* 1. GAMBAR BACKGROUND DENGAN ANIMASI PARALLAX ALA HERO SECTION */}
-      {/* h-[120%] dan -top-[10%] memastikan gambar memiliki ruang ekstra agar tepi gambarnya tidak terpotong saat bergerak */}
-      <motion.div
-        className="absolute top-[-10%] left-0 w-full h-[120%] bg-center bg-cover bg-no-repeat z-0 will-change-transform"
+      <div
+        className="absolute inset-0 bg-center bg-cover bg-no-repeat z-0"
         style={{
-          // Pastikan path gambarnya sesuai (menggunakan path yang aman untuk build Vercel seperti di Hero)
-          backgroundImage: "url('assets/images/baground.webp')",
-          y: reducedMotion ? 0 : yBg,
+          backgroundImage: "url('/assets/images/baground.webp')",
         }}
       />
 

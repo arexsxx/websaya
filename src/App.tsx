@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import useReducedMotion from "./hooks/useReducedMotion";
-import Lenis from "lenis";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
@@ -11,12 +10,6 @@ import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
 import { scrollToSection } from "./utils/scroll";
 import PageMetadata from "./seo/PageMetadata";
-
-declare global {
-  interface Window {
-    portfolioLenis?: Lenis;
-  }
-}
 
 function ScrollHandler() {
   const { pathname, hash, key } = useLocation();
@@ -33,7 +26,6 @@ function ScrollHandler() {
           element.focus({ preventScroll: true });
         }
       } else {
-        window.portfolioLenis?.scrollTo(0, { immediate: true });
         window.scrollTo({ top: 0, behavior: "instant" });
         if (routeChanged) document.getElementById("main-content")?.focus({ preventScroll: true });
       }
@@ -45,30 +37,6 @@ function ScrollHandler() {
 }
 
 export function AppContent() {
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    });
-    window.portfolioLenis = lenis;
-    let frame: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-    frame = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-      delete window.portfolioLenis;
-    };
-  }, [reducedMotion]);
-
   return (
     <div className="min-h-screen bg-zinc-950 text-white selection:bg-zinc-950 selection:text-blue-200 flex flex-col relative">
       <ScrollHandler />

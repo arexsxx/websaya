@@ -7,6 +7,7 @@ export const projects = [
     projectType: "Proyek klien · Mandiri",
     description: "Website perawatan sepatu dengan informasi paket, harga, dan akses konsultasi melalui WhatsApp.",
     image: "/assets/images/brocleanx.webp",
+    previewImage: "/assets/images/brocleanx/brocleanx4.webp",
     link: "/project/brocleanx",
   },
   {
@@ -17,6 +18,7 @@ export const projects = [
     projectType: "Kompetisi UI/UX · Tim",
     description: "Desain aplikasi yang membantu pelajar mengenali minat dan merencanakan karier melalui aktivitas belajar bertahap.",
     image: "/assets/images/kawaan/main-kawan.webp",
+    previewImage: "/assets/images/kawaan/kawaan1.webp",
     link: "/project/kawaan",
   },
   {
@@ -27,6 +29,7 @@ export const projects = [
     projectType: "Kompetisi · Tim",
     description: "Desain aplikasi penyewaan properti, dari pencarian berdasarkan kebutuhan hingga pemesanan.",
     image: "/assets/images/rentverse/Rentverse.webp",
+    previewImage: "/assets/images/rentverse/main.webp",
     link: "/project/rentverse",
   },
   {
@@ -37,6 +40,7 @@ export const projects = [
     projectType: "Kompetisi UI/UX · Tim",
     description: "Desain aplikasi yang menghubungkan penyetor dan pengambil sampah, dilengkapi misi serta penukaran poin.",
     image: "/assets/images/daurcuan/daurcuan.webp",
+    previewImage: "/assets/images/daurcuan/mainDaur.webp",
     link: "/project/DaurCuan",
   },
 ];

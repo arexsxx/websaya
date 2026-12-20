@@ -1,100 +1,109 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import useReducedMotion from "../../hooks/useReducedMotion";
 import { Link } from "react-router-dom";
 import FadeIn from "../ui/FadeIn";
-import { scrollToSection } from "../../utils/scroll";
+import { contact, getWhatsAppUrl } from "../../data/contact";
 
 export default function Hero() {
-  const reducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  const yBg = useTransform(scrollY, [0, 1000], [0, 200]);
-
-  const handleAnchorClick = (e, targetId) => {
-    e.preventDefault();
-    const element = document.getElementById(targetId);
-    if (element) {
-      scrollToSection(element);
-      element.focus({ preventScroll: true });
-    }
-  };
+  const whatsappUrl = getWhatsAppUrl(
+    contact.whatsappNumber,
+    contact.whatsappMessage,
+  );
+  const whatsappClassName =
+    "button-sweep-blue group inline-flex min-h-13 items-center justify-center gap-2 border border-blue-500 bg-blue-600 px-3 py-3 font-semibold text-white sm:min-w-44 sm:gap-3 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400";
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-[min(44rem,100svh)] md:min-h-176 lg:min-h-svh w-full overflow-hidden z-0 flex flex-col justify-end"
-    >
-      <motion.img
-        src="/assets/images/baground.webp"
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 w-full h-[120%] object-center object-cover will-change-transform"
-        style={{
-          y: reducedMotion ? 0 : yBg,
-        }}
-      />
-
-      <div className="absolute inset-0 bg-zinc-950/85 z-0"></div>
-
-      <div className="page-container absolute inset-x-0 top-0 pt-28 md:pt-32 pointer-events-none z-0">
-        <img
-          src="assets/logo/logo-white.webp"
-          alt=""
-          className="w-full h-auto object-cover opacity-3"
-        />
-      </div>
-
-      <div className="page-container relative pt-48 pb-16 z-10 sm:pt-52 md:pt-48 md:pb-20 lg:pb-36">
-        <div className="max-w-2xl lg:max-w-3xl lg:pr-12 xl:pr-0">
+    <section id="hero" className="relative w-full bg-zinc-950 z-0">
+      <div className="page-container relative pt-32 pb-10 z-10 md:pt-36 md:pb-14 xl:pt-40 xl:pb-16">
+        <div className="max-w-2xl lg:max-w-none lg:pr-20 xl:pr-0">
           <FadeIn delay={0.1} direction="up" triggerOnLoad={true}>
-            <p className="text-zinc-300 font-medium mb-4 lg:mb-5 tracking-[0.25em] uppercase text-xs">
-              Ervin Khoirus
-            </p>
+            <div className="flex items-center gap-3 mb-7 md:mb-10">
+              <span className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border border-zinc-600 bg-zinc-900">
+                <img
+                  src="/assets/images/me.webp"
+                  alt="Foto Ervin Khoirus"
+                  width="48"
+                  height="48"
+                  decoding="async"
+                  className="h-full w-full object-cover object-[center_18%] scale-[1.8] origin-[50%_25%]"
+                />
+              </span>
+              <p className="text-zinc-400 text-sm sm:text-base">
+                Hi, saya{" "}
+                <span className="font-medium text-zinc-100">Ervin Khoirus</span>
+              </p>
+            </div>
           </FadeIn>
 
-          <FadeIn delay={0.2} direction="up" triggerOnLoad={true}>
-            <h1 className="text-[clamp(2.25rem,6vw,3.5rem)] lg:text-[4rem] font-bold text-white mb-5 lg:mb-6 tracking-tight leading-[1.05] text-balance">
-              UI/UX Designer,
-              <br />
-              Web & Mobile Developer
-            </h1>
-          </FadeIn>
+          <h1 className="text-[clamp(2.5rem,6.2vw,5.5rem)] font-semibold text-zinc-100 mb-7 md:mb-10 tracking-tighter leading-[1.05]">
+            <span className="block overflow-hidden pb-[0.08em] mb-[-0.08em]">
+              <span className="hero-title-line">From flow to interface.</span>
+            </span>{" "}
+            <span className="block overflow-hidden pb-[0.08em] mb-[-0.08em]">
+              <span className="hero-title-line hero-title-line-delayed">
+                From<span className="text-blue-500"> design</span> to launch.
+              </span>
+            </span>
+          </h1>
 
-          <FadeIn delay={0.3} direction="up" triggerOnLoad={true}>
-            <p className="max-w-xl text-zinc-300 text-sm sm:text-base leading-relaxed mb-7 lg:mb-8">
-              Merancang pengalaman pengguna yang intuitif sekaligus membangunnya
-              menjadi website dan aplikasi mobile yang siap pakai.
-            </p>
-          </FadeIn>
+          <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+            <FadeIn delay={0.3} direction="up" triggerOnLoad={true}>
+              <p className="max-w-xl text-zinc-400 text-base md:text-lg leading-relaxed">
+                Merancang pengalaman pengguna yang intuitif sekaligus
+                membangunnya menjadi website dan aplikasi mobile yang siap
+                pakai.
+              </p>
+            </FadeIn>
 
-          <FadeIn delay={0.4} direction="up" triggerOnLoad={true}>
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 text-sm md:text-[15px]">
-                <a
-                  href="#projects"
-                  onClick={(e) => handleAnchorClick(e, "projects")}
-                  className="group inline-flex min-h-13 items-center justify-center gap-2 border border-blue-500 bg-blue-600 px-3 py-3 font-semibold text-white hover:bg-blue-700 hover:border-blue-400 active:bg-blue-800 sm:min-w-44 sm:gap-3 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:transition-colors motion-safe:duration-200"
-                >
-                  Lihat proyek
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-y-0.5 motion-safe:group-focus-visible:translate-y-0.5">
-                    <path d="M12 5v14m-6-6 6 6 6-6" />
-                  </svg>
-                </a>
+            <FadeIn delay={0.4} direction="up" triggerOnLoad={true}>
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 text-sm md:text-[15px]">
                 <Link
                   to="/about"
                   className="inline-flex min-h-13 items-center justify-center border border-zinc-600 bg-zinc-950/40 px-3 py-3 font-semibold text-zinc-200 hover:border-zinc-400 hover:bg-zinc-900 hover:text-white active:bg-zinc-800 sm:min-w-44 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:transition-colors motion-safe:duration-200"
                 >
                   Tentang saya
                 </Link>
-            </div>
-          </FadeIn>
+                {whatsappUrl ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={whatsappClassName}
+                  >
+                    WhatsApp me
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                    <span className="sr-only"> (dibuka di tab baru)</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex min-h-13 flex-col items-center justify-center gap-1 border border-zinc-700 bg-zinc-900 px-3 py-2 font-semibold text-zinc-300 cursor-not-allowed sm:min-w-44 sm:px-7"
+                  >
+                    <span>WhatsApp me</span>
+                    <span className="text-[10px] font-normal text-zinc-400">
+                      Segera tersedia
+                    </span>
+                  </button>
+                )}
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </div>
 
-      <div className="absolute right-6 md:right-12 lg:right-16 top-0 h-full py-6 md:py-20 flex flex-col justify-between items-center z-20 pointer-events-none">
-        <div className="hidden md:block h-24"></div>
-
+      <div className="absolute right-6 md:right-12 lg:right-16 top-0 h-full pt-40 pb-12 hidden lg:flex flex-col justify-center items-center z-20 pointer-events-none">
         <FadeIn
           delay={0.6}
           direction="up"
@@ -166,31 +175,6 @@ export default function Hero() {
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg>
           </a>
-        </FadeIn>
-
-        <FadeIn
-          delay={0.8}
-          direction="up"
-          triggerOnLoad={true}
-          className="flex flex-col items-center gap-4 mt-auto"
-        >
-          <span
-            className="hidden lg:block text-zinc-400 text-[10px] font-medium tracking-[0.3em] uppercase"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            Scroll
-          </span>
-          <div className="w-px h-6 md:h-20 bg-zinc-800 relative overflow-hidden">
-            <motion.div
-              className="w-full h-full bg-blue-500 absolute top-0 left-0 will-change-transform"
-              animate={reducedMotion ? { y: 0 } : { y: ["-100%", "100%"] }}
-              transition={{
-                duration: 1.5,
-                ease: "easeInOut",
-                repeat: reducedMotion ? 0 : 2,
-              }}
-            />
-          </div>
         </FadeIn>
       </div>
     </section>

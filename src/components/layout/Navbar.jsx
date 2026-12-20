@@ -5,237 +5,109 @@ import { scrollToTop } from "../../utils/scroll";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  const location = useLocation();
-  const pathname = location.pathname;
-  const isHome = pathname === "/";
-
-  // FUNGSI BARU: Referensi untuk membungkus seluruh elemen navbar
+  const { pathname, hash } = useLocation();
   const navRef = useRef(null);
   const menuButtonRef = useRef(null);
+  const isHome = pathname === "/";
+  const items = [
+    { to: "/#projects", label: "Proyek", active: isHome && hash !== "#contact" },
+    { to: "/about", label: "Tentang saya", active: pathname === "/about" },
+    { to: "/#contact", label: "Kontak", active: isHome && hash === "#contact" },
+  ];
 
-  // Efek untuk mendeteksi scroll
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    let previous = false;
+    const handleScroll = () => {
+      const next = window.scrollY > 50;
+      if (next !== previous) {
+        previous = next;
+        setScrolled(next);
+      }
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // FUNGSI BARU: Efek untuk mendeteksi klik di luar area Navbar saat menu mobile terbuka
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (navRef.current && !navRef.current.contains(event.target)) {
-        setIsMobileOpen(false);
-      }
-    };
-
-    if (isMobileOpen) {
-      document.addEventListener("pointerdown", handleClickOutside);
-    } else {
-      document.removeEventListener("pointerdown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("pointerdown", handleClickOutside);
-    };
-  }, [isMobileOpen]);
-
   useEffect(() => {
     if (!isMobileOpen) return;
-    const handleEscape = (event) => {
+    const closeOutside = (event) => {
+      if (!navRef.current?.contains(event.target)) setIsMobileOpen(false);
+    };
+    const closeOnEscape = (event) => {
       if (event.key === "Escape") {
         setIsMobileOpen(false);
         menuButtonRef.current?.focus();
       }
     };
     const desktop = window.matchMedia("(min-width: 768px)");
-    const handleResize = () => {
-      if (desktop.matches) {
-        if (navRef.current?.contains(document.activeElement)) {
-          navRef.current.querySelector("a")?.focus();
-        }
-        setIsMobileOpen(false);
-      }
+    const closeOnDesktop = () => {
+      if (!desktop.matches) return;
+      if (navRef.current?.contains(document.activeElement)) navRef.current.querySelector("a")?.focus();
+      setIsMobileOpen(false);
     };
-    document.addEventListener("keydown", handleEscape);
-    desktop.addEventListener("change", handleResize);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.removeEventListener("keydown", handleEscape);
-      desktop.removeEventListener("change", handleResize);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [isMobileOpen]);
 
-  // Fungsi khusus untuk menu anchor (Projects & Contact)
-  const handleAnchorClick = () => {
-    setIsMobileOpen(false);
-  };
-
-  // FUNGSI BARU: Fungsi khusus untuk menangani klik Logo
-  const handleLogoClick = (e) => {
-    setIsMobileOpen(false); // Tutup menu mobile jika sedang terbuka
-
-    // Jika sedang di halaman Home, paksa scroll kembali ke paling atas (0)
+  const closeMenu = () => setIsMobileOpen(false);
+  const handleLogoClick = (event) => {
+    closeMenu();
     if (isHome) {
-      e.preventDefault();
+      event.preventDefault();
       scrollToTop();
     }
-    // Jika tidak di Home, biarkan <Link to="/"> bekerja normal kembali ke Home
   };
 
   return (
     <nav
-      // Mendaftarkan referensi di sini untuk mendeteksi area navbar
       ref={navRef}
       aria-label="Navigasi utama"
       onBlurCapture={(event) => {
-        if (isMobileOpen && !event.currentTarget.contains(event.relatedTarget)) setIsMobileOpen(false);
+        if (isMobileOpen && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
       }}
-      className={`fixed w-full top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900/50 py-4"
-          : "bg-transparent py-6 md:py-10"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-zinc-950 motion-safe:transition-colors motion-safe:duration-300 ${scrolled || isMobileOpen ? "border-zinc-800/70" : "border-transparent"}`}
     >
-      <div className="page-container flex justify-between items-center">
-        {/* LOGO */}
-        <Link
-          to="/"
-          onClick={handleLogoClick}
-          aria-label="Ervin Khoirus, kembali ke beranda"
-          className="inline-flex min-h-11 items-center text-2xl font-bold text-white tracking-tighter z-50 cursor-pointer"
-        >
-          <img
-            src="/assets/logo/logo-white.webp"
-            alt=""
-            className="h-6 w-auto object-contain"
-          />
+      <div className="page-container flex h-20 items-center justify-between gap-4">
+        <Link to="/" onClick={handleLogoClick} aria-label="Ervin Khoirus, kembali ke beranda" className="inline-flex min-h-11 shrink-0 items-center">
+          <img src="/assets/logo/logo-white.webp" alt="" className="h-5 w-auto object-contain sm:h-6" />
         </Link>
-
-        {/* MENU DESKTOP */}
-        <div className="hidden md:flex gap-8 text-sm font-medium items-center [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
-          {!isHome && (
-            <Link
-              to="/"
-              className="text-zinc-400 hover:text-white transition-colors"
-            >
-              Beranda
-            </Link>
-          )}
-
-          <Link
-            to="/about"
-            aria-current={pathname === "/about" ? "page" : undefined}
-            className={`transition-colors ${pathname === "/about" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-          >
-            Tentang saya
-          </Link>
-
-          <Link
-            to="/#projects"
-            onClick={handleAnchorClick}
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            Proyek
-          </Link>
-
-          <Link
-            to="/#contact"
-            onClick={handleAnchorClick}
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            Kontak
-          </Link>
+        <div className="flex items-center gap-2 md:gap-4">
+          <div className="hidden items-center gap-1 md:flex">
+            {items.map(({ to, label, active }) => (
+              <Link key={to} to={to} onClick={closeMenu} aria-current={active ? (to === "/about" ? "page" : "location") : undefined} className="nav-link">
+                {label}
+              </Link>
+            ))}
+          </div>
+          <a href="/assets/doc/cv-ervin-In.pdf" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="button-sweep-blue nav-resume inline-flex min-h-11 items-center justify-center gap-2 border border-blue-600 bg-blue-600 px-3 text-sm font-semibold text-white sm:px-4">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+            Resume<span className="sr-only"> (preview PDF, terbuka di tab baru)</span>
+          </a>
+          <button ref={menuButtonRef} type="button" aria-label={isMobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"} aria-expanded={isMobileOpen} aria-controls="mobile-navigation" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-zinc-300 hover:text-white md:hidden" onClick={() => setIsMobileOpen((open) => !open)}>
+            <span className="hidden text-sm sm:inline">Menu</span>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              {isMobileOpen ? <path d="m6 6 12 12M6 18 18 6" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
+            </svg>
+          </button>
         </div>
-
-        {/* TOMBOL HAMBURGER MOBILE */}
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-label={isMobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          aria-expanded={isMobileOpen}
-          aria-controls="mobile-navigation"
-          className="md:hidden inline-flex min-h-11 items-center justify-center gap-2 text-zinc-300 hover:text-white z-50 transition-colors p-1 -mr-1"
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
-        >
-          <span className="text-xs font-medium">Menu</span>
-          {isMobileOpen ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          ) : (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          )}
-        </button>
       </div>
-
-      {/* DROPDOWN MENU MOBILE */}
-      <div
-        id="mobile-navigation"
-        hidden={!isMobileOpen}
-        className={`md:hidden absolute top-full left-0 w-full bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-900 transition-all duration-300 ease-in-out overflow-hidden ${
-          isMobileOpen ? "max-h-100 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="page-container flex flex-col py-4 gap-2 text-base font-medium shadow-2xl [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
-          {!isHome && (
-            <Link
-              to="/"
-              onClick={() => setIsMobileOpen(false)}
-              className="text-zinc-400 hover:text-white transition-colors"
-            >
-              Beranda
+      <div id="mobile-navigation" hidden={!isMobileOpen} className="absolute inset-x-0 top-full border-b border-zinc-800 bg-zinc-950 md:hidden">
+        <div className="page-container flex flex-col gap-1 py-4">
+          {items.map(({ to, label, active }) => (
+            <Link key={to} to={to} onClick={closeMenu} aria-current={active ? (to === "/about" ? "page" : "location") : undefined} className="nav-link nav-link-mobile">
+              {label}
             </Link>
-          )}
-
-          <Link
-            to="/about"
-            onClick={() => setIsMobileOpen(false)}
-            aria-current={pathname === "/about" ? "page" : undefined}
-            className={`transition-colors ${pathname === "/about" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-          >
-            Tentang saya
-          </Link>
-
-          <Link
-            to="/#projects"
-            onClick={handleAnchorClick}
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            Proyek
-          </Link>
-
-          <Link
-            to="/#contact"
-            onClick={handleAnchorClick}
-            className="text-zinc-400 hover:text-white transition-colors"
-          >
-            Kontak
-          </Link>
+          ))}
         </div>
       </div>
     </nav>

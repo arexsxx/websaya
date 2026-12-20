@@ -1,31 +1,13 @@
-import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
-import useReducedMotion from '../hooks/useReducedMotion';
 import FadeIn from '../components/ui/FadeIn';
 import ProjectLinks from '../components/ui/ProjectLinks';
 import { detailProjects } from '../data/detailproject';
 import NotFound from './NotFound';
-import { scrollToTop } from '../utils/scroll';
+import BackToTop from '../components/ui/BackToTop';
 
 export default function ProjectDetail() {
-  const reducedMotion = useReducedMotion();
   const { id } = useParams();
-  const { scrollYProgress, scrollY } = useScroll();
-  
-  // PERBAIKAN 1: Parallax diubah menggunakan persentase agar tidak pernah bocor (garis hitam)
-  const yImage = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const project = detailProjects.find((p) => p.id === id);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 600) {
-      setShowBackToTop(true);
-    } else {
-      setShowBackToTop(false);
-    }
-  });
 
   if (!project) {
     return <NotFound isProject />;
@@ -34,24 +16,7 @@ export default function ProjectDetail() {
   return (
     <div className="min-h-screen bg-zinc-950 text-white pb-24 relative z-10">
       
-      {/* FAB BACK TO TOP */}
-      <AnimatePresence>
-        {showBackToTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            onClick={scrollToTop}
-            className="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-50 w-12 h-12 md:w-14 md:h-14 bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors shadow-2xl group cursor-pointer"
-            aria-label="Kembali ke atas"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover:-translate-y-1 transition-transform duration-300">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <BackToTop />
 
       {/* HEADER & METADATA */}
       <div className="page-container pt-28 md:pt-36 xl:pt-40 pb-8 lg:pb-16 flex flex-col">
@@ -80,16 +45,12 @@ export default function ProjectDetail() {
         <FadeIn direction="up" delay={0.3}>
           {/* PERBAIKAN 2: Aspect ratio diubah (aspect-[16/9]) agar gambarnya lebih tinggi, tidak gepeng */}
           <div className="w-full aspect-4/3 md:aspect-16/10 lg:aspect-video overflow-hidden relative rounded-2xl md:rounded-4xl border border-zinc-800/80 bg-zinc-900 shadow-2xl">
-            <motion.img
+            <img
               src={project.heroImage}
               alt={`Tampilan proyek ${project.title}`}
               fetchPriority="high"
               decoding="async"
-              // PERBAIKAN 3: h-[150%] dan -top-[25%] mencegah garis hitam saat di-scroll
-              className="absolute top-[-25%] left-0 w-full h-[150%] object-center object-cover"
-              style={{ 
-                y: reducedMotion ? 0 : yImage
-              }}
+              className="absolute inset-0 w-full h-full object-center object-cover"
             />
             <div className="absolute inset-0 bg-zinc-950/10 pointer-events-none"></div>
           </div>

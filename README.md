@@ -2,6 +2,8 @@
 
 ## Mengisi tautan proyek
 
+Untuk tombol WhatsApp di hero, isi `whatsappNumber` di `src/data/contact.js` dengan nomor kamu berkode negara (awalan `62`). Pesan awal dapat diubah melalui `whatsappMessage`. Tombol otomatis aktif setelah nomor valid diisi; nomor kosong atau tidak valid ditampilkan sebagai tombol nonaktif bertuliskan "Segera tersedia".
+
 Edit objek `links` pada proyek yang sesuai di `src/data/detailproject.js`:
 
 ```js

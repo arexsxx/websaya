@@ -1,49 +1,13 @@
-import { useState } from 'react';
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import Hero from '../components/sections/Hero';
 import Projects from '../components/sections/Projects';
 import Contact from '../components/sections/Contact';
-import { scrollToTop } from '../utils/scroll';
+import BackToTop from '../components/ui/BackToTop';
 
 export default function Home() {
-  const { scrollY } = useScroll();
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  // Framer Motion Hook untuk mendeteksi posisi scroll
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    // Memunculkan tombol jika sudah di-scroll lebih dari 600px (melewati Hero)
-    if (latest > 600) {
-      setShowBackToTop(true);
-    } else {
-      setShowBackToTop(false);
-    }
-  });
-
   return (
     <div className="relative">
       
-      {/* --- TOMBOL KEMBALI KE ATAS (VERSI CUSTOM ANDA) --- */}
-      <AnimatePresence>
-        {showBackToTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            onClick={scrollToTop}
-            className="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-50 w-12 h-12 md:w-14 md:h-14 bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors shadow-2xl group cursor-pointer"
-            aria-label="Kembali ke atas"
-          >
-            {/* SVG Panah ke Atas (dengan efek animasi kecil saat di-hover) */}
-            <svg 
-              width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" 
-              className="transform group-hover:-translate-y-1 transition-transform duration-300"
-            >
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <BackToTop />
 
       {/* Render Section Halaman Home */}
       <Hero />
